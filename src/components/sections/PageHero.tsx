@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -12,6 +13,8 @@ export function PageHero({
   lede,
   breadcrumbLabel,
   photo,
+  actions,
+  media,
 }: {
   eyebrow: string;
   title: string;
@@ -19,6 +22,13 @@ export function PageHero({
   breadcrumbLabel: string;
   /** Optional supporting photograph, rendered beside the copy on larger screens. */
   photo?: { label: string; alt: string; src?: string };
+  /** Optional buttons under the lede. */
+  actions?: ReactNode;
+  /**
+   * Optional media beside the copy (a video or illustration). Unlike
+   * `photo`, it shows at every width: below the copy on smaller screens.
+   */
+  media?: ReactNode;
 }) {
   const { pathname } = useLocation();
   const breadcrumbJsonLd = {
@@ -43,6 +53,7 @@ export function PageHero({
       </div>
       <h1 className="mt-4 max-w-[22ch] text-charcoal">{title}</h1>
       {lede && <p className="mt-5 max-w-[56ch] text-base text-charcoal-dim sm:text-lg">{lede}</p>}
+      {actions && <div className="mt-8 flex flex-wrap gap-4">{actions}</div>}
     </Reveal>
   );
 
@@ -58,7 +69,12 @@ export function PageHero({
         <NeuronField className="h-full w-full" density={40} />
       </div>
       <Container className="relative z-10">
-        {photo ? (
+        {media ? (
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+            {copy}
+            <Reveal delay={0.1}>{media}</Reveal>
+          </div>
+        ) : photo ? (
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
             {copy}
             <PhotoSlot src={photo.src} label={photo.label} alt={photo.alt} className="hidden lg:block" />
