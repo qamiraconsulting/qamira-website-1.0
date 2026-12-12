@@ -9,7 +9,7 @@
 
 export const hero = {
   kicker: "Business advisory and technology",
-  heading: "We advise on what to change, build the systems that change it, and offer a team to run the work.",
+  heading: "We advise on what to change, build the systems that change it, and run the day-to-day work for you.",
   lede: "For owner-led and mid-sized businesses. Our team is based in India and works remotely across Indian, Australian, UK and European business hours.",
   primaryCta: { label: "Free AI Business Assessment", to: "/assessment" },
   secondaryCta: { label: "Start a conversation", to: "/contact" },

@@ -55,8 +55,8 @@ CARDS = [
         "eyebrow": "BUSINESS ADVISORY & TECHNOLOGY",
         "headline": [
             "We advise on what to change, build the",
-            "systems that change it, and offer a team",
-            "to run the work.",
+            "systems that change it, and run the",
+            "day-to-day work for you.",
         ],
         "supporting": [
             "For owner-led and mid-sized businesses.",

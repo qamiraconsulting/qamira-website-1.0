@@ -21,7 +21,7 @@ export function About() {
       <Seo
         title="About"
         path="/about"
-        description="We advise businesses on what to change, build the systems that change it, and offer a team to run the work. Our team is based in India and works remotely."
+        description="We advise businesses on what to change, build the systems that change it, and run the day-to-day work for you. Our team is based in India and works remotely."
       />
       <PageHero
         eyebrow={aboutHero.eyebrow}
