@@ -156,7 +156,7 @@ export const moTrial = {
 
 export const moWhoFor = {
   heading: "Who we work with",
-  body: "Online stores, service businesses and growing companies in India, the US, the UK and Australia. Our team is based in India and works during your business hours.",
+  body: "Online stores, service businesses and growing companies in India, the Middle East, the US, the UK and Australia. Our team is based in India and works during your business hours.",
 };
 
 export const moFaq = [

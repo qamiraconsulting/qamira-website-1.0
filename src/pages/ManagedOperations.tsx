@@ -68,6 +68,7 @@ const serviceJsonLd = {
   provider: orgRef,
   areaServed: [
     { "@type": "Country", name: "India" },
+    { "@type": "Place", name: "Middle East" },
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
     { "@type": "Country", name: "Australia" },
