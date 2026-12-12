@@ -23,8 +23,6 @@ import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { NeuronField } from "@/components/brand/NeuronField";
-import logoMark from "@/assets/logo/qamira-mark-128.png";
 import {
   MANAGED_OPERATIONS_PATH,
   managedOperationsSeo,
@@ -93,16 +91,17 @@ const faqJsonLd = {
   })),
 };
 
-// Holds the 16:9 slot for the series overview video. Until that is
-// published, it shows the brand pattern and mark.
+// The 16:9 hero slot. The series overview video replaces this photo once
+// it is published, in the same frame. Loaded eagerly: it is above the fold.
 function HeroMedia() {
   return (
-    <div className="relative aspect-video w-full overflow-hidden border border-charcoal/10 bg-parchment-2" aria-hidden="true">
-      <NeuronField className="absolute inset-0 h-full w-full" density={45} interactive={false} />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <img src={logoMark} alt="" width={96} height={96} className="h-20 w-20 sm:h-24 sm:w-24" />
-      </div>
-    </div>
+    <img
+      src="/photos/managed-operations-hero.webp"
+      alt="A back-office team working at their desks in a bright, modern office, with a supervisor checking work on a tablet"
+      width={1200}
+      height={675}
+      className="aspect-video w-full border border-charcoal/10 bg-parchment-2 object-cover"
+    />
   );
 }
 
