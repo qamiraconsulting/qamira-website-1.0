@@ -12,7 +12,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "/about": {
     title: "About Us: Business Advisory and Technology | Qamira Consulting",
     description:
-      "We advise owner-led and mid-sized businesses on what to change, and build the systems that change it. Our team is based in India and works remotely worldwide.",
+      "We advise businesses on what to change, build the systems that change it, and run the day-to-day work for you. Our team is based in India and works remotely.",
   },
   "/services": {
     title: "Services: Advisory, Software and Automation | Qamira Consulting",
