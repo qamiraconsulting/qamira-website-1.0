@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { X } from "lucide-react";
 import { Seo } from "@/lib/Seo";
 import { PageHero } from "@/components/sections/PageHero";
@@ -26,10 +26,33 @@ const inputClass =
   "border border-charcoal/20 bg-white px-4 py-3 text-sm text-charcoal transition-colors focus:border-brass focus:outline-none";
 const labelClass = "font-mono text-xs uppercase tracking-[0.06em] text-charcoal-dim";
 
+// What the enquiry is about. The values are mirrored in SERVICE_LABELS in
+// api/contact.ts, which puts the label in the enquiry email. A link can
+// choose one up front with ?service=<value>, e.g.
+// /contact?service=managed-operations from the Managed Operations page.
+const serviceOptions = [
+  { value: "", label: "Not sure yet" },
+  { value: "advisory", label: "Advisory" },
+  { value: "technology", label: "Technology" },
+  { value: "managed-operations", label: "Managed Operations (back-office and customer support)" },
+] as const;
+
+function serviceFromParam(param: string | null): string {
+  return serviceOptions.some((o) => o.value && o.value === param) ? (param as string) : "";
+}
+
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [noticeMessage, setNoticeMessage] = useState("");
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get("service");
+  const [service, setService] = useState(() => serviceFromParam(serviceParam));
+  // Following a ?service= link while the contact page is already open
+  // picks that service too.
+  useEffect(() => {
+    if (serviceParam) setService(serviceFromParam(serviceParam));
+  }, [serviceParam]);
   // Services the visitor shortlisted on /services. Sent as one
   // "QC-302 Custom AI Chatbot" line each, so the enquiry email lists them.
   const shortlist = useShortlist();
@@ -176,6 +199,24 @@ export function Contact() {
                     Company
                   </label>
                   <input id="company" name="company" type="text" className={inputClass} />
+                </div>
+                <div className="flex flex-col gap-2 sm:col-span-2">
+                  <label className={labelClass} htmlFor="service">
+                    What can we help with?
+                  </label>
+                  <select
+                    id="service"
+                    name="service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className={inputClass}
+                  >
+                    {serviceOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div className="flex flex-col gap-2 sm:col-span-2">
                   <label className={labelClass} htmlFor="message">

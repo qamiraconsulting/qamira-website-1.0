@@ -1,7 +1,8 @@
 // Home page copy. Grounded in the Qamira Master Knowledge Base & Business
 // Operating System v1.7 -- QBPES (Qamira Business Performance Excellence
 // System): eight performance domains, an eight-step delivery process,
-// three client tiers, and the two practices (advisory and technology).
+// three client tiers, and the three practices (advisory, technology and
+// managed operations).
 // Kept in one file so future pages (and the AI Assessment tool)
 // can reuse the same source of truth. The delivery process steps
 // themselves live in content/process.ts, shared with the Methodology page.
@@ -14,9 +15,9 @@ export const hero = {
   secondaryCta: { label: "Start a conversation", to: "/contact" },
 };
 
-// The two practices, shown side by side with equal weight. Neither is a
-// step towards the other: clients use one, the other, or both. The six
-// detailed service areas live on /services.
+// The three practices, shown side by side with equal weight. None is a
+// step towards another: clients use one practice or several. The detailed
+// services live on /services, /technology and /managed-operations.
 export type Practice = {
   name: string;
   summary: string;
@@ -31,7 +32,7 @@ export const practices: {
   footnote: string;
 } = {
   eyebrow: "What we do",
-  heading: "Two practices, one team.",
+  heading: "Three practices, one team.",
   items: [
     {
       name: "Advisory",
@@ -53,12 +54,26 @@ export const practices: {
       ],
       cta: { label: "See technology services", to: "/technology" },
     },
+    {
+      name: "Managed Operations",
+      summary:
+        "We run your back-office and customer support with dedicated, trained people, daily quality checks and weekly reporting.",
+      areas: [
+        "Order processing",
+        "Listings and catalogue",
+        "Returns and refunds",
+        "Customer support",
+        "Data and documents",
+        "CRM and reporting",
+      ],
+      cta: { label: "Explore Operations", to: "/managed-operations" },
+    },
   ],
-  footnote: "Clients use one practice, the other, or both. Every engagement is fixed price and delivered in weeks.",
+  footnote: "Clients use one practice or several. Advisory and technology work is fixed price and delivered in weeks.",
 };
 
 export const stats = [
-  { value: "2", label: "Practices: advisory and technology" },
+  { value: "3", label: "Practices: advisory, technology and managed operations" },
   { value: "8", label: "Performance domains diagnosed under QBPES™" },
   { value: "8", label: "Step delivery process, built to re-enter itself" },
   { value: "3", label: "Client tiers served, SMB to enterprise evolution" },

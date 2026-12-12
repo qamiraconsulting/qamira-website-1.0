@@ -13,6 +13,7 @@ const About = lazyPage(() => import("@/pages/About").then((m) => m.About));
 const Services = lazyPage(() => import("@/pages/Services").then((m) => m.Services));
 const Technology = lazyPage(() => import("@/pages/Technology").then((m) => m.Technology));
 const TechnologyDetail = lazyPage(() => import("@/pages/TechnologyDetail").then((m) => m.TechnologyDetail));
+const ManagedOperations = lazyPage(() => import("@/pages/ManagedOperations").then((m) => m.ManagedOperations));
 const Industries = lazyPage(() => import("@/pages/Industries").then((m) => m.Industries));
 const IndustryDetail = lazyPage(() => import("@/pages/IndustryDetail").then((m) => m.IndustryDetail));
 const Methodology = lazyPage(() => import("@/pages/Methodology").then((m) => m.Methodology));
@@ -58,6 +59,7 @@ export const pageRoutes: PageRoute[] = [
   route("/services", Services, <Services />),
   route("/technology", Technology, <Technology />),
   route("/technology/:slug", TechnologyDetail, <TechnologyDetail />),
+  route("/managed-operations", ManagedOperations, <ManagedOperations />),
   route("/industries", Industries, <Industries />),
   route("/industries/:slug", IndustryDetail, <IndustryDetail />),
   route("/methodology", Methodology, <Methodology />),
