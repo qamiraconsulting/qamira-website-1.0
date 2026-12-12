@@ -4,7 +4,7 @@ export const site = {
   /** The firm statement. Used as the homepage H1 and the social card's alt text. */
   tagline: "We advise on what to change, and build the systems that change it.",
   /** Footer line. Kept short and free of any ordering between advice and technology. */
-  motto: "Advisory and technology. Fixed price, delivered in weeks.",
+  motto: "Advisory, technology and managed operations, from one team.",
   /**
    * The homepage meta description, and the fallback for any page that
    * doesn't set its own. Keep it under 155 characters so search results
