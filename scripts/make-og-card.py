@@ -53,10 +53,14 @@ CARDS = [
     {
         "out": "qamira-og.png",
         "eyebrow": "BUSINESS ADVISORY & TECHNOLOGY",
-        "headline": ["We advise on what to change, and", "build the systems that change it."],
+        "headline": [
+            "We advise on what to change, build the",
+            "systems that change it, and offer a team",
+            "to run the work.",
+        ],
         "supporting": [
             "For owner-led and mid-sized businesses.",
-            "Fixed price, delivered in weeks.",
+            "Advisory, technology and managed operations.",
         ],
         "footer_label": "Free AI Business Assessment",
     },
@@ -144,9 +148,13 @@ def render(card):
     d.line([(PAD, eyebrow_y + 9), (PAD + 26, eyebrow_y + 9)], fill=BRASS, width=2)
     tracked_text(d, (PAD + 40, eyebrow_y), card["eyebrow"], font(BODY_SANS_SEMIBOLD, 17), BRASS, 2.6)
 
-    f_head = font(DISPLAY_SERIF, 62)
+    # Two-line headlines get the full size. A third line only fits above
+    # the divider at a smaller size and tighter spacing.
+    three = len(card["headline"]) > 2
+    f_head = font(DISPLAY_SERIF, 48 if three else 62)
+    top, step = (254, 56) if three else (264, 76)
     for i, line in enumerate(card["headline"]):
-        d.text((PAD, 264 + i * 76), line, font=f_head, fill=CHARCOAL)
+        d.text((PAD, top + i * step), line, font=f_head, fill=CHARCOAL)
 
     f_body = font(BODY_SANS, 25)
     for i, line in enumerate(card["supporting"]):

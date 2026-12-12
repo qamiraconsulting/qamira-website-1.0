@@ -2,7 +2,7 @@ export const site = {
   name: "Qamira Consulting",
   shortName: "Qamira",
   /** The firm statement. Used as the homepage H1 and the social card's alt text. */
-  tagline: "We advise on what to change, and build the systems that change it.",
+  tagline: "We advise on what to change, build the systems that change it, and offer a team to run the work.",
   /** Footer line. Kept short and free of any ordering between advice and technology. */
   motto: "Advisory, technology and managed operations, from one team.",
   /**
@@ -11,13 +11,13 @@ export const site = {
    * don't cut it off.
    */
   description:
-    "We advise owner-led and mid-sized businesses on what to change, and build the systems that change it. Start with a free AI Business Assessment.",
+    "We advise businesses on what to change, build the systems that change it, and offer a team to run the work. Start with a free AI Business Assessment.",
   /**
    * The longer, CTA-free version used in the organization schema, where a
    * call to action would read oddly.
    */
   summary:
-    "Qamira Consulting is a business advisory and technology firm. We advise owner-led and mid-sized businesses on what to change, and build the systems that change it, at a fixed price and in weeks. Our team is based in India and works remotely across Indian, Australian, UK and European business hours.",
+    "Qamira Consulting is a business advisory and technology firm. We advise owner-led and mid-sized businesses on what to change, build the systems that change it, and offer a team to run the work. Advisory and technology work is fixed price and delivered in weeks. Our team is based in India and works remotely across Indian, Australian, UK and European business hours.",
   email: "enquiries@qamiraconsulting.com",
   /** Job applications. Duplicated as CAREERS_TO_EMAIL in api/apply.ts. */
   careersEmail: "careers@qamiraconsulting.com",
@@ -34,7 +34,7 @@ export const site = {
   // Bump ?v= whenever scripts/make-og-card.py regenerates the card:
   // LinkedIn and others cache preview images by URL, so a same-URL
   // replacement keeps showing the old card.
-  ogImage: "/og/qamira-og.png?v=3",
+  ogImage: "/og/qamira-og.png?v=4",
 } as const;
 
 /**
