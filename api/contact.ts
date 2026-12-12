@@ -36,6 +36,20 @@ function truncate(value: unknown, max: number): string {
 const SERVICE_LINE_PATTERN = /^QC-\d{3} \S/;
 const MAX_SERVICES = 45;
 
+// The "What can we help with?" choice on the contact form. Mirrors
+// serviceOptions in src/pages/Contact.tsx (a function can't import it, see
+// CONTACT_TO_EMAIL above). Anything else, including "Not sure yet", is
+// left out of the email.
+const SERVICE_LABELS: Record<string, string> = {
+  advisory: "Advisory",
+  technology: "Technology",
+  "managed-operations": "Managed Operations (back-office and customer support)",
+};
+
+function parseServiceChoice(value: unknown): string {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(SERVICE_LABELS, value) ? SERVICE_LABELS[value] : "";
+}
+
 function parseServices(value: unknown): string[] {
   if (typeof value !== "string") return [];
   return value
@@ -89,11 +103,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const message = truncate(body?.message, 5000);
   const eventId = truncate(body?.eventId, 100);
   const services = parseServices(body?.services);
-  // Carried in the email, the sheet row and any ops alert, so the shortlist
-  // is never lost even though the sheet has no column of its own for it.
-  const fullMessage = services.length
-    ? `Shortlisted services (${services.length}):\n${services.map((s) => `- ${s}`).join("\n")}\n\n${message}`
-    : message;
+  const serviceChoice = parseServiceChoice(body?.service);
+  // Carried in the email, the sheet row and any ops alert, so the service
+  // choice and the shortlist are never lost even though the sheet has no
+  // column of their own.
+  const fullMessage = [
+    serviceChoice && `Service: ${serviceChoice}`,
+    services.length && `Shortlisted services (${services.length}):\n${services.map((s) => `- ${s}`).join("\n")}`,
+    message,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   if (!name || !email || !message) {
     res.status(400).json({ error: "Name, email, and a message are required." });
@@ -141,6 +161,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       to: [CONTACT_TO_EMAIL],
       replyTo: `${name} <${email}>`,
       subject: `New enquiry from ${name}${company ? ` (${company})` : ""}${
+        serviceChoice ? ` · ${serviceChoice.replace(/ \(.*\)$/, "")}` : ""
+      }${
         services.length ? ` · ${services.length} ${services.length === 1 ? "service" : "services"} shortlisted` : ""
       }`,
       text: `Name: ${name}\nEmail: ${email}\nCompany: ${company || "-"}\n\n${fullMessage}`,
