@@ -134,6 +134,12 @@ export function Technology() {
                 See our diagnostic services
               </Button>
             </div>
+            <p className="mt-8 text-sm text-charcoal-dim">
+              Need someone to run the work once it's in place?{" "}
+              <Link to="/managed-operations" className="text-brass-dim underline underline-offset-4 hover:text-charcoal">
+                See Managed Operations.
+              </Link>
+            </p>
           </Reveal>
         </Container>
       </Section>
