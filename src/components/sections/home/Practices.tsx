@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { practices } from "@/data/content/home";
 
-// The two practices, side by side and styled identically so neither reads
-// as the main offer or as a step towards the other. No numbering and no
-// arrow between them, for the same reason.
+// The three practices, side by side and styled identically so none reads
+// as the main offer or as a step towards another. No numbering and no
+// arrows between them, for the same reason. Three columns on desktop,
+// stacked below that.
 export function Practices() {
   return (
     <Section tone="white" id="practices">
@@ -17,7 +18,7 @@ export function Practices() {
           <h2 className="mt-4 text-charcoal">{practices.heading}</h2>
         </Reveal>
 
-        <RevealGroup className="mt-12 grid gap-6 lg:grid-cols-2">
+        <RevealGroup className="mt-12 grid gap-6 lg:grid-cols-3">
           {practices.items.map((practice) => (
             <RevealItem key={practice.name} className="h-full">
               <div className="flex h-full flex-col border border-charcoal/10 border-t-[3px] border-t-brass bg-parchment p-8 sm:p-10">
