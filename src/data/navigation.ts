@@ -26,6 +26,7 @@ export const mainNav: NavEntry[] = [
     ],
   },
   { label: "Technology", path: "/technology" },
+  { label: "Operations", path: "/managed-operations" },
   { label: "Industries", path: "/industries" },
   { label: "Methodology", path: "/methodology" },
   { label: "Case Studies", path: "/case-studies" },
@@ -50,6 +51,7 @@ export const footerNav = {
   work: [
     { label: "Services", path: "/services" },
     { label: "Technology", path: "/technology" },
+    { label: "Operations", path: "/managed-operations" },
     { label: "Industries", path: "/industries" },
     { label: "GrowthOS", path: "/growth-os" },
     { label: "AI Solutions", path: "/ai-solutions" },
