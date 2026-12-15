@@ -3,8 +3,9 @@
 // The third practice, with the same weight as advisory and technology.
 //
 // Copy rules for this page (on top of the site's usual ones):
-// - Customer support here means email and chat only. No phone or voice
-//   support, and no headset or call imagery.
+// - Customer support is email and chat for every market. Phone (voice)
+//   support is offered for businesses in India only: never offer it for
+//   other markets, and keep headset or call imagery off the page.
 // - No prices: the fee is a fixed monthly amount per executive, quoted
 //   after a short call.
 // - Be plain that the team is in India and works the client's hours.
@@ -77,7 +78,7 @@ export const moWork: { heading: string; intro: string; items: MoItem[] } = {
     },
     {
       title: "Customer support",
-      body: "Email and chat replies in your tone, within agreed response times.",
+      body: "Email and chat replies in your tone, within agreed response times. For businesses in India, phone support too.",
       icon: "support",
     },
     {
@@ -172,7 +173,8 @@ export const moFaq = [
   },
   {
     question: "What kind of customer support do you cover?",
-    answer: "Email and chat, written in your tone and answered within the response times we agree with you.",
+    answer:
+      "Email and chat for every client, written in your tone and answered within the response times we agree with you. For businesses in India we also run phone support: answering customer calls and making follow-up calls.",
   },
   {
     question: "Is my data safe?",
