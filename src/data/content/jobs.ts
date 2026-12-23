@@ -78,7 +78,7 @@ export type Job = {
 export const jobs: Job[] = [
   {
     slug: "sales-executive-australia",
-    open: true,
+    open: false,
     title: "Sales Executive (Australian Market)",
     summary:
       "Work from home in Pune on an Australian client's account: call every new enquiry, quote it clearly and turn it into a booking. Early-morning shift that ends by 1:30pm IST.",
