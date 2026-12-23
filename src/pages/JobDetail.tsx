@@ -33,6 +33,8 @@ const SOURCES: { key: string; label: string }[] = [
   { key: "other", label: "Somewhere else" },
 ];
 
+const PUNE_LOCATION_HINT = "Outside Pune? You can apply if you'll move to Pune before you join.";
+
 const NOTICE = ["Immediate", "15 days", "30 days", "60 days", "90 days"];
 
 type Status = "idle" | "submitting" | "success" | "notice" | "error";
@@ -76,18 +78,35 @@ function jobPostingSchema(job: Job) {
       sameAs: site.url,
       logo: `${site.url}/logo/apple-touch-icon.png`,
     },
-    // Listed as a Pune job, not TELECOMMUTE: Google only accepts a whole
-    // country as the remote applicant area, and the hire must live in Pune
-    // (or relocate). The description says it's work from home.
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: job.schema.addressLocality,
-        addressRegion: job.schema.addressRegion,
-        addressCountry: job.schema.addressCountry,
-      },
-    },
+    // Pune roles are listed as Pune jobs, not TELECOMMUTE: the hire must live
+    // in Pune (or relocate) and the description says it's work from home.
+    // A role open anywhere in India is TELECOMMUTE, with India as the
+    // applicant area (Google accepts a whole country there).
+    ...(job.schema.remote
+      ? {
+          jobLocationType: "TELECOMMUTE",
+          applicantLocationRequirements: { "@type": "Country", name: "India" },
+        }
+      : {
+          jobLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: job.schema.addressLocality,
+              addressRegion: job.schema.addressRegion,
+              addressCountry: job.schema.addressCountry,
+            },
+          },
+        }),
+    ...(job.schema.maxMonthlySalaryInr
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: "INR",
+            value: { "@type": "QuantitativeValue", maxValue: job.schema.maxMonthlySalaryInr, unitText: "MONTH" },
+          },
+        }
+      : {}),
     experienceRequirements: {
       "@type": "OccupationalExperienceRequirements",
       monthsOfExperience: job.schema.minMonthsExperience,
@@ -291,10 +310,14 @@ function JobPage({ job }: { job: Job }) {
                     name="puneArea"
                     type="text"
                     required
-                    placeholder="Your area in Pune, or your city"
+                    placeholder={job.form.location?.placeholder ?? "Your area in Pune, or your city"}
                     className={inputClass}
                   />
-                  <span className="text-xs text-charcoal-dim">Outside Pune? You can apply if you'll move to Pune before you join.</span>
+                  {(job.form.location ? job.form.location.hint : PUNE_LOCATION_HINT) && (
+                    <span className="text-xs text-charcoal-dim">
+                      {job.form.location ? job.form.location.hint : PUNE_LOCATION_HINT}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -418,7 +441,7 @@ function JobPage({ job }: { job: Job }) {
                 {job.form.askSetup && (
                   <label className="flex items-start gap-3 text-sm text-charcoal sm:col-span-2">
                     <input type="checkbox" name="setupOk" value="yes" required className="mt-1 accent-brass" />
-                    I have reliable broadband and a quiet place to work from home.
+                    {job.form.setupLabel ?? "I have reliable broadband and a quiet place to work from home."}
                   </label>
                 )}
 

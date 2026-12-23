@@ -54,20 +54,16 @@ const ROLES: Record<string, RoleConfig> = {
     shortTitle: "BDE",
     askVoiceExperience: false,
     askShift: false,
-    askSetup: false,
+    askSetup: true,
     questions: [
       {
-        id: "best-client-won",
-        label: "Tell us about the best client you won yourself. How did you find them, and how did you close them?",
+        id: "business-pick",
+        label:
+          "Name one Indian business that would benefit from our services. What did you notice about it, and which of our services would you pitch?",
       },
       {
         id: "cold-opener",
-        label:
-          "Pick any Indian business with a weak website or social media. In five lines, what would you say to its owner to get a twenty-minute call?",
-      },
-      {
-        id: "selling-lesson",
-        label: "What is the most useful thing you have learned about selling in the last year?",
+        label: "In five lines, what would you say to that business's owner to get a twenty-minute call?",
       },
     ],
   },

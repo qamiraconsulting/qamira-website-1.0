@@ -158,7 +158,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   },
   "/careers/business-development-executive": {
     description:
-      "Business development executive role, based in Pune and working from home, winning and growing advisory and technology clients. See the role and apply.",
+      "Business development executive role, fully remote anywhere in India, winning Indian clients for our technology and consulting services. See the role and apply.",
   },
 
   // Insights: long headlines lose the brand suffix rather than the headline.

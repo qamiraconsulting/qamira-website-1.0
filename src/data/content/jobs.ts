@@ -36,6 +36,10 @@ export type JobForm = {
   shiftQuestion?: string;
   /** The "reliable broadband and a quiet place" tick-box. */
   askSetup?: boolean;
+  /** Replaces the tick-box's default wording. */
+  setupLabel?: string;
+  /** Placeholder and help line for "Where do you live now?". Defaults to the Pune wording. */
+  location?: { placeholder: string; hint?: string };
   /** Role-specific written questions, all required. `id` is stored with the answer. */
   questions?: { id: string; label: string; hint?: string }[];
   /** Placeholder for the optional free-text note. */
@@ -64,6 +68,10 @@ export type Job = {
     addressRegion: string;
     addressCountry: string;
     minMonthsExperience: number;
+    /** Remote anywhere in the country: listed as TELECOMMUTE, not as a Pune job. */
+    remote?: boolean;
+    /** Monthly pay ceiling, for the JobPosting baseSalary. */
+    maxMonthlySalaryInr?: number;
   };
 };
 
@@ -181,119 +189,105 @@ export const jobs: Job[] = [
     open: true,
     title: "Business Development Executive",
     summary:
-      "Our first business development hire. Win new clients for our digital marketing and consulting services: you decide who to approach, start the conversation and find the real problem we can solve. Pune, work from home.",
-    listLine: "Pune, work from home  ·  Full-time  ·  1-3 years",
+      "Find Indian businesses that need what we build, open the conversation and win them as clients, for our technology solutions and, where it fits, our consulting services. Full-time and fully remote, anywhere in India.",
+    listLine: "Remote, India  ·  Full-time  ·  0-2 years  ·  Up to ₹20,000/month + incentive",
     facts: [
-      { label: "Location", value: "Pune, work from home" },
+      { label: "Location", value: "Remote, anywhere in India" },
       { label: "Employment", value: "Full-time" },
-      { label: "Experience", value: "1-3 years" },
-      { label: "Reports to", value: "Founder" },
-      { label: "Notice period", value: "Up to 30 days. Immediate joiners are welcome." },
+      { label: "Experience", value: "0-2 years. Confident freshers are welcome." },
+      { label: "Salary", value: "Up to ₹20,000 a month, plus a monthly performance incentive" },
+      { label: "Market", value: "Businesses across India" },
     ],
     sections: [
       {
         heading: "About Qamira",
         paragraphs: [
-          "Qamira Consulting helps growing businesses find out why they are not performing as well as they should. Then we build the digital marketing, automation, analytics, AI and IT solutions that fix it. Team Qamira brings years of expertise in performance excellence and process optimisation.",
+          "Qamira Consulting helps owner-led and growing businesses run better. We work through two practices. Advisory covers business assessments using our QBPES™ framework, operating model, process, pricing and growth planning. Technology covers websites and online stores, SEO and GEO, AI chatbots, AI voice receptionists, CRM, HRM and reporting. We advise on what to change, and build the systems that change it.",
         ],
       },
       {
         heading: "About the role",
         paragraphs: [
-          "You are our first business development hire. Your job is to win new clients for our digital marketing and consulting services.",
-          "This is not a role where leads are handed to you. You decide which businesses are worth approaching, find the right person, start the conversation, and find out if there is a real problem we can solve. You will work closely with our founder on every important deal.",
-          "Once a client signs, our delivery team does the work. You stay in touch with the clients you win and look for ways to grow the relationship.",
+          "We're looking for a Business Development Executive to grow our client base across India. You'll find the right businesses, understand what they need, and make the case for how we can help, whether that's a CRM, an AI receptionist, a new website or a consulting engagement.",
+          "This role suits someone who enjoys talking to people, isn't put off by a \"no\", and follows up until there's a clear answer. We care more about confidence, curiosity and the ability to convert than about years of experience.",
         ],
       },
       {
         heading: "What you will do",
         bullets: [
-          "Make lists of businesses worth approaching, and find the person who makes the decision.",
-          "Contact them by email, LinkedIn, phone and WhatsApp. Say something specific and true about their business - never a copy-paste message.",
-          "Hold first calls that find the real problem before you pitch. Check each lead against our written scorecard.",
-          "Close our digital marketing retainers, website and chatbot projects, and our one-day Operations Diagnostic Workshop on your own.",
-          "Bring consulting opportunities to our founder, and join discovery and proposal calls to learn how they are run.",
-          "Hand every new client to our delivery team with a clear written brief: what was sold, what was promised, and by when.",
-          "Build referral partnerships with accountants, agencies and professional networks.",
-          "Keep our CRM honest: the source, the stage and the next step of every deal. We would rather hear that a deal is dead than watch it sit in the list.",
-          "Tell us what you learn in the market, so our offers and sales material keep getting better.",
+          "Research industries and companies across India to find businesses that fit our services.",
+          "Build and maintain target lists with the right decision-makers.",
+          "Open conversations through calls, email, WhatsApp and LinkedIn.",
+          "Run discovery conversations to understand a prospect's business, challenges and budget.",
+          "Match each need to the right service: custom IT solutions (CRM, HRM, AI chatbots, AI voice receptionist, websites, SEO) and, where relevant, our consulting services.",
+          "Pitch our services and packages clearly over phone and video calls, and handle objections.",
+          "Prepare simple proposals and quotes with support from the team.",
+          "Follow up consistently and take smaller deals through to a signed contract.",
+          "Spot larger consulting or multi-service opportunities and bring them to our senior team with the groundwork done.",
+          "Keep every lead, conversation and next step up to date in our CRM.",
+          "Share a weekly update on pipeline, conversions and what you're hearing from the market.",
         ],
-      },
-      {
-        heading: "How we measure your work",
-        bullets: [
-          "Qualified meetings held.",
-          "New clients won and revenue collected.",
-          "Quality of your pipeline: are deals staged honestly, and do they move forward?",
-          "Quality of your handovers: does the delivery team get what it needs to start?",
-        ],
-        note: "In your first three months we look mainly at your activity and the quality of your pipeline, not closed revenue. A pipeline takes time to build.",
       },
       {
         heading: "What we are looking for",
         bullets: [
-          "1-3 years in business development or sales, ideally selling services to businesses - digital marketing agency, IT services, SaaS, or similar.",
-          "You have won new business yourself, not only managed accounts that someone else signed. Tell us what you won and how much it was worth.",
-          "You are professional and confident. You are comfortable speaking to business owners and senior people, and you speak and write in clear, professional English.",
-          "You are steady and disciplined. You keep reaching out every day, even on the days when nothing is working.",
-          "You are curious about how businesses make and lose money.",
-          "You ask questions before you start pitching.",
-          "You like being coached and you take feedback well.",
-          "You live in Pune, or you can move to Pune before joining.",
+          "0-2 years in sales, business development, inside sales or another client-facing role; confident freshers are welcome.",
+          "Clear, confident spoken and written English; Hindi or Marathi is a plus.",
+          "Comfort speaking with business owners and senior managers, on calls and in meetings.",
+          "A real interest in technology and how businesses work. You don't need to be technical, but you should be able to explain in plain words what a CRM or an AI chatbot does for a business.",
+          "Good research habits: you can look at a company and judge whether it's a fit.",
+          "Discipline with follow-ups and a habit of tracking your own work.",
+          "Self-driven and target-oriented, and comfortable working remotely in a small team.",
+          "A graduate in any discipline; a BBA, MBA or tech background is a plus.",
+          "Familiarity with LinkedIn, Google Sheets and any CRM is helpful.",
+          "Your own laptop, a reliable internet connection and a quiet place to take calls.",
         ],
-        note: "You do not need an MBA or experience at a consulting firm. We will teach you how our consulting services work. We will judge you on a short piece of real work and a live conversation, not only on your CV.",
-      },
-      {
-        heading: "Good to have",
-        bullets: [
-          "Experience selling digital marketing, websites or software.",
-          "Experience selling to small and mid-size business owners.",
-          "Experience with a CRM or sales prospecting tool.",
-          "Hindi or Marathi, in addition to English.",
-        ],
+        note: "We will judge you on a short piece of real work and a live conversation, not only on your CV.",
       },
       {
         heading: "What you get",
         bullets: [
-          "Real ownership as our first business development hire, with direct access to the founder.",
-          "Coaching from the founder on live calls, with feedback every week.",
-          "Pay that grows with your results: bonuses from month one, uncapped commission on every client you win, and a yearly performance and salary review.",
-          "A ready sales kit - pitch deck, industry one-pagers, outreach emails and a pricing guide - so you never start from a blank page.",
+          "Salary of up to ₹20,000 per month to start, plus a monthly performance-based incentive.",
+          "Salary reviews based on performance, with clear room to grow.",
+          "Training on our services, the QBPES™ framework and our sales process.",
+          "Hands-on exposure to both consulting and technology sales early in your career.",
+          "Close work with our senior team and a real say in how we grow.",
         ],
       },
     ],
     form: {
-      experienceLabel: "Experience in business development or sales",
-      experienceOptions: ["Less than 1 year", "1 year", "2 years", "3 years", "4+ years"],
-      currentRolePlaceholder: "Company and role, e.g. Business Development Executive, digital marketing agency",
+      experienceLabel: "Experience in sales or a client-facing role",
+      experienceOptions: ["Fresher", "Less than 1 year", "1 year", "2 years", "3+ years"],
+      currentRolePlaceholder: "Company and role, or your course if you're a fresher",
+      askSetup: true,
+      setupLabel: "I have my own laptop, a reliable internet connection and a quiet place to take calls.",
+      location: { placeholder: "Your city" },
       questions: [
         {
-          id: "best-client-won",
-          label: "Tell us about the best client you won yourself. How did you find them, and how did you close them?",
-        },
-        {
-          id: "cold-opener",
+          id: "business-pick",
           label:
-            "Pick any Indian business with a weak website or social media. In five lines, what would you say to its owner to get a twenty-minute call?",
+            "Name one Indian business that would benefit from our services. What did you notice about it, and which of our services would you pitch?",
           hint: "Name the business, and say what you noticed about it.",
         },
         {
-          id: "selling-lesson",
-          label: "What is the most useful thing you have learned about selling in the last year?",
+          id: "cold-opener",
+          label: "In five lines, what would you say to that business's owner to get a twenty-minute call?",
         },
       ],
       notePlaceholder: "Anything else we should know, or a question for us.",
       applyIntro:
-        "Attach your CV and answer the three short questions. We read the answers closely, so give yourself about fifteen minutes. Prefer email? Send your CV and answers to careers@qamiraconsulting.com.",
+        "Attach your CV and answer the two short questions. We read the answers closely, so give yourself about ten minutes. Prefer email? Send your CV and answers to careers@qamiraconsulting.com.",
     },
     schema: {
-      datePosted: "2026-11-22",
-      validThrough: "2026-12-31",
+      datePosted: "2026-12-23",
+      validThrough: "2027-02-28",
       employmentType: "FULL_TIME",
       addressLocality: "Pune",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
-      minMonthsExperience: 12,
+      minMonthsExperience: 0,
+      remote: true,
+      maxMonthlySalaryInr: 20000,
     },
   },
 ];
