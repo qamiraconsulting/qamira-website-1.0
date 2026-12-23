@@ -232,7 +232,7 @@ export const jobs: Job[] = [
         heading: "What we are looking for",
         bullets: [
           "0-2 years in sales, business development, inside sales or another client-facing role; confident freshers are welcome.",
-          "Clear, confident spoken and written English; Hindi or Marathi is a plus.",
+          "Clear, confident spoken and written English and Hindi.",
           "Comfort speaking with business owners and senior managers, on calls and in meetings.",
           "A real interest in technology and how businesses work. You don't need to be technical, but you should be able to explain in plain words what a CRM or an AI chatbot does for a business.",
           "Good research habits: you can look at a company and judge whether it's a fit.",
