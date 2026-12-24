@@ -38,6 +38,12 @@ export type JobForm = {
   askSetup?: boolean;
   /** Replaces the tick-box's default wording. */
   setupLabel?: string;
+  /**
+   * How the salary boxes ask: "lpa" (lakh per year, the default) or
+   * "monthly" (rupees per month, for entry-level roles where candidates
+   * think in monthly pay). Mirrored as salaryUnit in api/apply.ts.
+   */
+  salaryUnit?: "lpa" | "monthly";
   /** Placeholder and help line for "Where do you live now?". Defaults to the Pune wording. */
   location?: { placeholder: string; hint?: string };
   /** Role-specific written questions, all required. `id` is stored with the answer. */
@@ -260,6 +266,7 @@ export const jobs: Job[] = [
       experienceOptions: ["Fresher", "Less than 1 year", "1 year", "2 years", "3+ years"],
       currentRolePlaceholder: "Company and role, or your course if you're a fresher",
       askSetup: true,
+      salaryUnit: "monthly",
       setupLabel: "I have my own laptop, a reliable internet connection and a quiet place to take calls.",
       location: { placeholder: "Your city" },
       questions: [

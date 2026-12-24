@@ -24,6 +24,7 @@ const MAX_ANSWER_LENGTH = 2000;
 const SOURCES: { key: string; label: string }[] = [
   { key: "linkedin", label: "LinkedIn" },
   { key: "naukri", label: "Naukri" },
+  { key: "apna", label: "Apna" },
   { key: "workindia", label: "WorkIndia" },
   { key: "facebook", label: "Facebook" },
   { key: "instagram", label: "Instagram" },
@@ -363,39 +364,77 @@ function JobPage({ job }: { job: Job }) {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <label className={labelClass} htmlFor="currentCtc">
-                    Current salary, lakh per year{optional}
-                  </label>
-                  <input
-                    id="currentCtc"
-                    name="currentCtc"
-                    type="number"
-                    inputMode="decimal"
-                    min="0.1"
-                    max="99"
-                    step="0.1"
-                    placeholder="e.g. 3.2"
-                    className={inputClass}
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className={labelClass} htmlFor="expectedCtc">
-                    Expected salary, lakh per year
-                  </label>
-                  <input
-                    id="expectedCtc"
-                    name="expectedCtc"
-                    type="number"
-                    inputMode="decimal"
-                    required
-                    min="0.1"
-                    max="99"
-                    step="0.1"
-                    placeholder="e.g. 4.5"
-                    className={inputClass}
-                  />
-                </div>
+                {job.form.salaryUnit === "monthly" ? (
+                  <>
+                    <div className="flex flex-col gap-2">
+                      <label className={labelClass} htmlFor="currentCtc">
+                        Current salary, ₹ per month{optional}
+                      </label>
+                      <input
+                        id="currentCtc"
+                        name="currentCtc"
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9 ,₹]{1,12}"
+                        title="Enter a monthly amount in rupees, e.g. 12000. Leave it blank if you're a fresher."
+                        placeholder="e.g. 12000 (blank if fresher)"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className={labelClass} htmlFor="expectedCtc">
+                        Expected salary, ₹ per month
+                      </label>
+                      <input
+                        id="expectedCtc"
+                        name="expectedCtc"
+                        type="text"
+                        inputMode="numeric"
+                        required
+                        pattern="[0-9 ,₹]{3,12}"
+                        title="Enter a monthly amount in rupees, e.g. 18000."
+                        placeholder="e.g. 18000"
+                        className={inputClass}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex flex-col gap-2">
+                      <label className={labelClass} htmlFor="currentCtc">
+                        Current salary, lakh per year{optional}
+                      </label>
+                      <input
+                        id="currentCtc"
+                        name="currentCtc"
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        max="99"
+                        step="0.01"
+                        placeholder="e.g. 3.2"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className={labelClass} htmlFor="expectedCtc">
+                        Expected salary, lakh per year
+                      </label>
+                      <input
+                        id="expectedCtc"
+                        name="expectedCtc"
+                        type="number"
+                        inputMode="decimal"
+                        required
+                        min="0.1"
+                        max="99"
+                        step="0.01"
+                        placeholder="e.g. 4.5"
+                        className={inputClass}
+                      />
+                    </div>
+                  </>
+                )}
 
                 <div className="flex flex-col gap-2">
                   <label className={labelClass} htmlFor="noticePeriod">

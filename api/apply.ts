@@ -36,6 +36,8 @@ type RoleConfig = {
   askVoiceExperience: boolean;
   askShift: boolean;
   askSetup: boolean;
+  /** How the form asks salary: lakh per year, or rupees per month. Mirrors form.salaryUnit in jobs.ts. */
+  salaryUnit: "lpa" | "monthly";
   /** Required written answers, stored in applicants.answers with the question text. */
   questions: { id: string; label: string }[];
 };
@@ -47,6 +49,7 @@ const ROLES: Record<string, RoleConfig> = {
     askVoiceExperience: true,
     askShift: true,
     askSetup: true,
+    salaryUnit: "lpa",
     questions: [],
   },
   "business-development-executive": {
@@ -55,6 +58,7 @@ const ROLES: Record<string, RoleConfig> = {
     askVoiceExperience: false,
     askShift: false,
     askSetup: true,
+    salaryUnit: "monthly",
     questions: [
       {
         id: "business-pick",
@@ -97,13 +101,24 @@ function truncate(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-// Salary arrives as a plain number of lakh per year (the form uses a number
-// input). Anything else, or a value outside 0-99.99, is rejected rather than
-// guessed at, so the column stays sortable.
-function parseLpa(value: unknown): number | null {
-  const text = typeof value === "string" || typeof value === "number" ? String(value).trim() : "";
-  if (!/^\d{1,2}(\.\d{1,2})?$/.test(text)) return null;
-  const n = Number(text);
+// Salary is stored as lakh per year, so the column stays sortable across
+// roles. An "lpa" form sends lakh per year (e.g. 4.5); a "monthly" form sends
+// rupees per month (e.g. 18000 or "18,000"), converted here. 0 or blank means
+// "none" (a fresher has no current salary). Anything unreadable, or outside
+// 0-99.99 LPA, is rejected rather than guessed at.
+function parseSalary(value: unknown, unit: "lpa" | "monthly"): number | null | "invalid" {
+  const raw = typeof value === "string" || typeof value === "number" ? String(value).trim() : "";
+  if (!raw) return null;
+  if (unit === "monthly") {
+    const digits = raw.replace(/[\s,₹]|rs\.?|inr/gi, "");
+    if (!/^\d{1,7}$/.test(digits)) return "invalid";
+    const monthly = Number(digits);
+    if (monthly === 0) return null;
+    const lpa = Math.round((monthly * 12) / 1000) / 100;
+    return lpa > 0 && lpa < 100 ? lpa : "invalid";
+  }
+  if (!/^\d{1,2}(\.\d{1,2})?$/.test(raw)) return "invalid";
+  const n = Number(raw);
   return n > 0 ? n : null;
 }
 
@@ -137,6 +152,7 @@ type Application = {
   currentRole: string;
   currentCtcLpa: number | null;
   expectedCtcLpa: number;
+  salaryUnit: "lpa" | "monthly";
   noticePeriod: string;
   /** null when the role's form doesn't ask it. */
   shiftOk: boolean | null;
@@ -182,6 +198,13 @@ async function insertApplicant(app: Application, resume: Resume): Promise<number
   return Number(rows[0].applicant_id);
 }
 
+function formatSalary(lpa: number | null, unit: "lpa" | "monthly"): string {
+  if (lpa === null) return "-";
+  if (unit === "lpa") return `${lpa} LPA`;
+  const monthly = Math.round((lpa * 100000) / 12 / 100) * 100;
+  return `₹${monthly.toLocaleString("en-IN")} a month (${lpa} LPA)`;
+}
+
 function summaryLines(app: Application, applicantId: number | null): string {
   const lines = [
     `Role: ${app.roleTitle}`,
@@ -194,8 +217,8 @@ function summaryLines(app: Application, applicantId: number | null): string {
   if (app.voiceExperience !== null) lines.push(`Voice / telesales experience: ${app.voiceExperience}`);
   lines.push(
     `Current or last role: ${app.currentRole}`,
-    `Current CTC: ${app.currentCtcLpa === null ? "-" : `${app.currentCtcLpa} LPA`}`,
-    `Expected CTC: ${app.expectedCtcLpa} LPA`,
+    `Current CTC: ${formatSalary(app.currentCtcLpa, app.salaryUnit)}`,
+    `Expected CTC: ${formatSalary(app.expectedCtcLpa, app.salaryUnit)}`,
     `Notice period: ${app.noticePeriod}`
   );
   if (app.shiftOk !== null) lines.push(`Can work the shift: ${app.shiftOk ? "Yes" : "NO"}`);
@@ -263,8 +286,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     totalExperience: truncate(body?.totalExperience, 40),
     voiceExperience: role.askVoiceExperience ? truncate(body?.voiceExperience, 40) : null,
     currentRole: truncate(body?.currentRole, 300),
-    currentCtcLpa: parseLpa(body?.currentCtc),
-    expectedCtcLpa: parseLpa(body?.expectedCtc) ?? NaN,
+    currentCtcLpa: null,
+    expectedCtcLpa: NaN,
+    salaryUnit: role.salaryUnit,
     noticePeriod: truncate(body?.noticePeriod, 40),
     shiftOk: role.askShift ? body?.shiftOk === "yes" : null,
     setupOk: role.askSetup ? body?.setupOk === "yes" : null,
@@ -298,14 +322,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
     return;
   }
-  if (!Number.isFinite(app.expectedCtcLpa) || app.expectedCtcLpa <= 0) {
-    res.status(400).json({ error: "Enter your expected salary as a number of lakh per year, e.g. 4.5." });
+  const monthlyForm = role.salaryUnit === "monthly";
+  const expected = parseSalary(body?.expectedCtc, role.salaryUnit);
+  if (expected === null || expected === "invalid") {
+    res.status(400).json({
+      error: monthlyForm
+        ? "Enter your expected salary in rupees per month, e.g. 18000."
+        : "Enter your expected salary as a number of lakh per year, e.g. 4.5.",
+    });
     return;
   }
-  if (body?.currentCtc && app.currentCtcLpa === null) {
-    res.status(400).json({ error: "Enter your current salary as a number of lakh per year, e.g. 3.2, or leave it blank." });
+  const current = parseSalary(body?.currentCtc, role.salaryUnit);
+  if (current === "invalid") {
+    res.status(400).json({
+      error: monthlyForm
+        ? "Enter your current salary in rupees per month, e.g. 12000, or leave it blank."
+        : "Enter your current salary as a number of lakh per year, e.g. 3.2, or leave it blank.",
+    });
     return;
   }
+  app.expectedCtcLpa = expected;
+  app.currentCtcLpa = current;
   if (!EMAIL_PATTERN.test(app.email)) {
     res.status(400).json({ error: "Enter a valid email address." });
     return;
